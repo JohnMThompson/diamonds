@@ -1,0 +1,15 @@
+.git
+.gitignore
+venv/
+__pycache__/
+*.pyc
+
+alteryx/
+diamonds.csv
+diamonds-model-creation.py
+diamonds-predict.py
+
+README.md
+LICENSE
+Procfile
+gunicorn_config.py

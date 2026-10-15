@@ -1,0 +1,21 @@
+services:
+  diamonds:
+    build: .
+    container_name: diamonds
+    restart: unless-stopped
+
+    expose:
+      - "8000"
+
+    networks:
+      - web
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+networks:
+  web:
+    external: true
