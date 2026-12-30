@@ -17,6 +17,9 @@
         <br><br>
 
     <h4>Describe your ring below!</h4>
+    {% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
     <form action="{{ url_for('predict')}}" method="post">
         Center Stone
         <br>
@@ -53,14 +56,16 @@
         <br><br>
         <button type="submit" class="btn btn-outline-primary">Predict</button>
     </form>
+    {% if prediction_text is defined %}
     <br>
     <b>Total cost:</b> ${{prediction_text}}
     <br>
     <b>Center stone cost:</b> ${{center_stone}}
     <br>
-    <b>Side stone cost:</b> ${{side_stones}} each
+    <b>Side stone cost:</b> ${{side_stone}} each (${{side_stones}} for 2)
     <br>
     <b>Setting cost:</b> ${{setting_cost}}
+    {% endif %}
     <br>
     <br>App is for entertainment purposes only!
     

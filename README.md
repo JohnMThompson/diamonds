@@ -47,6 +47,13 @@ By default the Flask app will listen on the port printed to the console. Open [h
 gunicorn -c gunicorn_config.py app:app
 ```
 
+### Run tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Usage
 
 The web UI lets you input diamond attributes and get a predicted price. `diamonds-predict.py` shows how to call the model from a script (it loads `random_forest.pkl`). If you want to retrain, inspect `diamonds-model-creation.py`.

@@ -7,8 +7,8 @@ import scipy.sparse as sparse
 import pickle
 
 # Define value mapping
-mapping = {'Color': {'D': 1, 'E': 2, 'F': 3, 'G': 4, 'H': 5, 'I': 6, 'J': 7},
-           'Clarity': {'IF': 0, 'VVS1': 1, 'VVS2': 2, 'VS1': 3, 'VS2': 4, 'SI1': 5, 'SI2': 6, 'I1': 7, 'I2': 8}
+mapping = {'color': {'D': 1, 'E': 2, 'F': 3, 'G': 4, 'H': 5, 'I': 6, 'J': 7},
+           'clarity': {'IF': 0, 'VVS1': 1, 'VVS2': 2, 'VS1': 3, 'VS2': 4, 'SI1': 5, 'SI2': 6, 'I1': 7, 'I2': 8}
            }
 
 # "Live" predictions
@@ -59,7 +59,7 @@ diamond = diamond.reset_index()
 
 # Map the features
 test_data = diamond.replace(mapping)
-test_data = test_data.drop(['Position', 'index'], axis=1)
+test_data = test_data.drop(['position', 'index'], axis=1)
 test_data
 
 # Import Model from File
@@ -72,7 +72,7 @@ prediction
 # Output
 diamond['Prediction'] = prediction[0]
 diamond['total_cost'] = np.where(
-    diamond['Position'] == 'Side', diamond['Prediction']*2, diamond['Prediction'])
+    diamond['position'] == 'Side', diamond['Prediction']*2, diamond['Prediction'])
 
 total_cost = diamond['total_cost'].sum()
 
